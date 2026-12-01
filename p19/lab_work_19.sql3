@@ -1,0 +1,12 @@
+
+-- Перевірка кількості записів
+
+SELECT 'books' AS table_name, COUNT(*) FROM books
+UNION ALL
+SELECT 'readers', COUNT(*) FROM readers
+UNION ALL
+SELECT 'loans', COUNT(*) FROM loans;
+
+-- Перевірка зовнішнього ключа
+INSERT INTO loans (book_id, reader_id, loan_date, return_date)
+VALUES (999999, 1, '2026-12-01', NULL);

@@ -1,0 +1,8 @@
+
+-- Завдання 5. Використання функції у WHERE
+SELECT
+    title,
+    copies_count,
+    copies_category(copies_count) AS category
+FROM books
+WHERE copies_category(copies_count) = 'Достатньо';

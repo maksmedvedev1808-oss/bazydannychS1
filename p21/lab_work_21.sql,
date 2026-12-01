@@ -1,0 +1,23 @@
+
+-- Завдання 2. Функція класифікації
+CREATE OR REPLACE FUNCTION copies_category(p_copies INTEGER)
+RETURNS TEXT AS $$
+BEGIN
+    IF p_copies IS NULL THEN
+        RETURN 'Не вказано';
+    ELSIF p_copies = 0 THEN
+        RETURN 'Немає примірників';
+    ELSIF p_copies <= 5 THEN
+        RETURN 'Мало';
+    ELSE
+        RETURN 'Достатньо';
+    END IF;
+END;
+$$ LANGUAGE plpgsql;
+
+-- Виклик функції
+SELECT
+    title,
+    copies_count,
+    copies_category(copies_count) AS category
+FROM books;

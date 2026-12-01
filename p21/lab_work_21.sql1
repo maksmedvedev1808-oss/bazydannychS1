@@ -1,0 +1,25 @@
+
+-- Завдання 3. Функція пошуку за жанром
+CREATE OR REPLACE FUNCTION books_by_genre(p_genre TEXT)
+RETURNS TABLE (
+    id INTEGER,
+    title TEXT,
+    author TEXT,
+    genre TEXT,
+    copies_count INTEGER
+) AS $$
+BEGIN
+    RETURN QUERY
+    SELECT b.id, b.title, b.author, b.genre, b.copies_count
+    FROM books b
+    WHERE b.genre = p_genre;
+END;
+$$ LANGUAGE plpgsql;
+
+-- Виклик функції
+SELECT * FROM books_by_genre('Роман');
+
+-- Перевірка звичайним SELECT
+SELECT id, title, author, genre, copies_count
+FROM books
+WHERE genre = 'Роман';
